@@ -1,0 +1,368 @@
+/* ─────────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #f3f2ef;
+  min-height: 100vh;
+  color: #000;
+}
+
+/* ─────────────────────────────────────────────
+   UTILITY
+───────────────────────────────────────────── */
+.hidden { display: none !important; }
+.divider { border-top: 1px solid #e0e0e0; }
+
+/* ─────────────────────────────────────────────
+   AVATARS
+───────────────────────────────────────────── */
+.av {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+.av-green { background: #0a7d6a; }
+.av-blue  { background: #0073b1; }
+.av-gray  { background: #444; }
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #e0e0e0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.navbar-inner {
+  max-width: 1128px;
+  margin: 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.li-logo { flex-shrink: 0; display: block; }
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  background: #eef3f8;
+  border-radius: 4px;
+  padding: 6px 12px;
+  gap: 6px;
+  flex: 1;
+  max-width: 280px;
+}
+.nav-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 14px;
+  color: #333;
+  width: 100%;
+}
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  color: #666;
+  cursor: default;
+  height: 52px;
+  justify-content: center;
+  border-bottom: 2px solid transparent;
+  min-width: 52px;
+  user-select: none;
+}
+.nav-item svg { margin-bottom: 2px; }
+.nav-item.active {
+  color: #000;
+  border-bottom: 2px solid #000;
+}
+
+/* ─────────────────────────────────────────────
+   PAGE LAYOUT
+───────────────────────────────────────────── */
+.page-wrap {
+  max-width: 1128px;
+  margin: 24px auto;
+  padding: 0 16px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.sidebar { width: 225px; flex-shrink: 0; }
+.main    { flex: 1; max-width: 544px; }
+.aside   { width: 300px; flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────
+   CARD
+───────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+/* ─────────────────────────────────────────────
+   PROFILE SWITCHER (left sidebar)
+───────────────────────────────────────────── */
+.switcher-card { margin-bottom: 12px; }
+
+.switcher-label {
+  font-size: 11px;
+  color: #666;
+  padding: 10px 12px 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  transition: background 0.15s;
+}
+.profile-btn:hover  { background: #f3f2ef; }
+.profile-btn.active { background: #eef3f8; }
+
+.profile-btn .av { width: 36px; height: 36px; font-size: 12px; }
+
+.btn-text { flex: 1; }
+.pname { font-size: 13px; font-weight: 600; color: #000; line-height: 1.2; }
+.ptitle { font-size: 11px; color: #666; line-height: 1.3; margin-top: 1px; }
+
+.check { margin-left: auto; color: #0073b1; flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────
+   MINI PROFILE CARD (left sidebar)
+───────────────────────────────────────────── */
+.mini-profile { }
+
+.mini-cover {
+  height: 56px;
+  background: linear-gradient(135deg, #0a7d6a 0%, #0073b1 100%);
+}
+
+.mini-av-wrap {
+  padding: 0 12px;
+  margin-top: -20px;
+  margin-bottom: 8px;
+}
+
+.mini-av {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  border: 2px solid #fff;
+}
+
+.mini-info { padding: 0 12px 12px; }
+.mini-name  { font-size: 14px; font-weight: 700; color: #000; }
+.mini-title { font-size: 12px; color: #666; margin-top: 2px; line-height: 1.4; }
+
+.mini-divider { border-top: 1px solid #e0e0e0; margin: 4px 0; }
+
+.mini-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.stat-label { color: #666; }
+.stat-val   { font-weight: 700; color: #0073b1; }
+
+/* ─────────────────────────────────────────────
+   PROFILE HERO (main area)
+───────────────────────────────────────────── */
+.profile-hero { }
+
+.hero-cover {
+  height: 150px;
+}
+.hero-green { background: linear-gradient(135deg, #0a7d6a 0%, #004d40 100%); }
+.hero-blue  { background: linear-gradient(135deg, #185fa5 0%, #003060 100%); }
+
+.hero-bottom { padding: 0 24px 16px; }
+
+.hero-av-row {
+  margin-top: -36px;
+  margin-bottom: 12px;
+}
+
+.hero-av {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  border: 4px solid #fff;
+}
+
+.hero-name  { font-size: 22px; font-weight: 700; color: #000; }
+.hero-title { font-size: 14px; color: #444; margin-top: 2px; }
+.hero-loc   { font-size: 13px; color: #0073b1; margin-top: 4px; }
+
+.hero-stats { display: flex; gap: 16px; margin-top: 8px; }
+.hero-stat  { font-size: 12px; color: #666; }
+.hero-stat strong { color: #0073b1; }
+
+/* ─────────────────────────────────────────────
+   ABOUT SECTION
+───────────────────────────────────────────── */
+.about-section { padding: 16px 20px; }
+.about-section h3 { font-size: 16px; font-weight: 700; margin-bottom: 10px; }
+.about-section p  { font-size: 14px; color: #444; line-height: 1.65; }
+
+/* ─────────────────────────────────────────────
+   POST CARD
+───────────────────────────────────────────── */
+.post-card { }
+
+.activity-label {
+  padding: 14px 16px 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000;
+}
+
+.post-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 16px 0;
+}
+.post-header .av { width: 44px; height: 44px; font-size: 13px; }
+
+.post-meta { }
+.post-name  { font-size: 14px; font-weight: 700; color: #000; }
+.post-title { font-size: 12px; color: #666; line-height: 1.4; }
+.post-time  { font-size: 11px; color: #999; margin-top: 2px; }
+
+.post-body {
+  padding: 12px 16px 16px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #000;
+}
+.post-body-title {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+.post-body p    { margin-bottom: 8px; }
+.post-body ul   { padding-left: 20px; margin-bottom: 8px; }
+.post-body li   { margin-bottom: 3px; }
+.post-tags {
+  color: #0073b1;
+  font-size: 13px;
+  margin-top: 10px;
+  line-height: 1.8;
+}
+
+.post-reactions-bar {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 12px;
+  color: #666;
+  gap: 6px;
+}
+
+.reaction-icons { display: flex; }
+.r-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid #fff;
+  margin-left: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+.r-icon:first-child { margin-left: 0; }
+
+.reaction-count { margin-left: 6px; }
+
+/* ─────────────────────────────────────────────
+   RIGHT SIDEBAR NEWS
+───────────────────────────────────────────── */
+.news-card { padding: 16px; }
+.news-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+
+.news-item {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.news-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #666;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.news-text { font-size: 13px; color: #000; line-height: 1.4; }
+.news-sub  { font-size: 11px; color: #666; margin-top: 2px; }
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .aside { display: none; }
+}
+@media (max-width: 680px) {
+  .sidebar { display: none; }
+  .main { max-width: 100%; }
+}
